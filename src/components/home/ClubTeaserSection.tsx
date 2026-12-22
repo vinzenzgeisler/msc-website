@@ -31,7 +31,7 @@ export function ClubTeaserSection() {
     },
     {
       icon: Eye,
-      value: '> 6000',
+      value: '> 3000',
       label: t.clubTeaser.statThreeLabel || settings?.section_count_label || 'Zuschauer',
     },
   ];

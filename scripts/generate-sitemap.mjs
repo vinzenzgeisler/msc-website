@@ -24,6 +24,7 @@ const staticPaths = [
   '/imprint',
   '/privacy',
   '/newsletter',
+  '/wrapped/2026',
 ];
 
 function normalizePath(pathname) {
