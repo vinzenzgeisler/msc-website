@@ -9,6 +9,7 @@ import crest from './images/wappen.webp';
 import { photos, type PhotoKey } from './photos';
 import { ReactionTest } from './ReactionTest';
 import { useScrollScenes } from './useScrollScenes';
+import { YearDays } from './YearDays';
 import { YearField } from './YearField';
 import { YearStrip } from './YearStrip';
 import './wrapped.css';
@@ -109,11 +110,23 @@ export function WrappedExperience({ greeting = isGreetingSeason() }: WrappedExpe
       <main>
         <section className="w26-opening" data-chapter="">
           <Cover copy={copy}>
-            <a href="#w26-overview" className="w26-button">
+            <a href="#w26-intro" className="w26-button">
               {copy.cover.scroll}
               <ArrowDown aria-hidden="true" />
             </a>
           </Cover>
+        </section>
+
+        {/* Wie Slide 2: zwei Tage kennt jeder, was war an den anderen 363? */}
+        <section id="w26-intro" className="w26-intro" data-chapter="">
+          <h2 className="w26-title">
+            {copy.intro.title.map((line) => <span key={line} data-reveal>{line}</span>)}
+          </h2>
+          <YearDays locale={locale} label={copy.intro.chart} />
+          <div className="w26-intro__copy">
+            <h3 className="w26-intro__question" data-reveal>{copy.intro.question}</h3>
+            <p className="w26-text w26-text--big" data-reveal>{copy.intro.text}</p>
+          </div>
         </section>
 
         {/* Überblick: worum es geht, alle Kapitel mit einer Zahl */}
@@ -303,23 +316,6 @@ export function WrappedExperience({ greeting = isGreetingSeason() }: WrappedExpe
           </ul>
         </section>
 
-        {/* Ankündigung 13. Oberlausitzer Dreieck */}
-        {isSaveTheDateSeason() && (
-          <section className="w26-save" data-chapter="next" aria-labelledby="w26-save-title">
-            <Photo id="nextEvent" alt={copy.save.alt} wantedLabel={placeholder} />
-            <div className="w26-save__copy">
-              <p className="w26-date">{copy.save.kicker}</p>
-              <h2 id="w26-save-title" className="w26-subtitle">{copy.save.title}</h2>
-              <p className="w26-save__date"><strong>{copy.save.days}</strong> <span>{copy.save.month}</span></p>
-              <p className="w26-text">{copy.save.text}</p>
-              <Link to="/event" className="w26-button">
-                {copy.save.cta}
-                <ArrowRight aria-hidden="true" />
-              </Link>
-            </div>
-          </section>
-        )}
-
         {/* Schluss: aus dem Jahr werden Lichter */}
         <section ref={lightsScene} className="w26-lights" data-chapter="">
           <div className="w26-lights__stage">
@@ -333,11 +329,44 @@ export function WrappedExperience({ greeting = isGreetingSeason() }: WrappedExpe
           </div>
         </section>
         <section className="w26-outro" data-chapter="">
-          <h2 className="w26-outro__title">{closing.title}</h2>
+          <h2 className="w26-outro__title">{copy.finale.title}</h2>
           <div className="w26-outro__copy">
+            <h3 className="w26-subtitle">{closing.title}</h3>
             {closing.paragraphs.map((paragraph) => <p key={paragraph} className="w26-text">{paragraph}</p>)}
             <p className="w26-outro__sign">{copy.outro.sign}</p>
           </div>
+        </section>
+
+        {/* Ampel an, Ampel aus, dann der Termin 2027 */}
+        {isSaveTheDateSeason() && (
+          <section className="w26-tension" data-scene data-chapter="">
+            <div className="w26-tension__stage">
+              <div className="w26-tension__lamps" aria-hidden="true">
+                {Array.from({ length: 5 }, (_, lamp) => <span key={lamp} style={{ ['--i' as string]: lamp }} />)}
+              </div>
+              <h2 className="w26-tension__title">
+                {copy.finale.more.map((line) => <span key={line}>{line}</span>)}
+              </h2>
+              <p className="w26-tension__ready">{copy.finale.ready}</p>
+            </div>
+          </section>
+        )}
+        {isSaveTheDateSeason() && (
+          <section className="w26-save" data-chapter="" aria-labelledby="w26-save-title">
+            <Photo id="nextEvent" alt={copy.save.alt} wantedLabel={placeholder} />
+            <div className="w26-save__copy">
+              <h2 id="w26-save-title" className="w26-subtitle">{copy.save.title}</h2>
+              <p className="w26-save__date"><strong>{copy.save.days}</strong> <span>{copy.save.month}</span></p>
+              <p className="w26-text">{copy.save.text}</p>
+              <Link to="/event" className="w26-button">
+                {copy.save.cta}
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            </div>
+          </section>
+        )}
+
+        <section className="w26-end" data-chapter="">
           <div className="w26-outro__end">
             <img src={crest} alt="" width="252" height="270" loading="lazy" />
             <p className="w26-outro__last">{copy.outro.last}</p>

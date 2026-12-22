@@ -1,12 +1,9 @@
-import titelMotocross from './images/titel-motocross.webp';
-import titelTouren from './images/titel-touren.webp';
-import titelDreieck from './images/titel-dreieck.webp';
-import titelHelfer from './images/titel-helfer.webp';
 import sprung from './images/motocross-sprung.webp';
 import kurve from './images/motocross-kurve.webp';
 import gruppe from './images/touristik-gruppe.webp';
 import schulung from './images/streckenposten-schulung.webp';
 import rennmotorrad from './images/dreieck-rennmotorrad.webp';
+import zuschauer from './images/dreieck-zuschauer.webp';
 import trabant from './images/dreieck-trabant.webp';
 import startZiel from './images/dreieck-start-ziel.webp';
 import strecke from './images/helfer-strecke.webp';
@@ -27,15 +24,14 @@ export interface WrappedPhoto {
   wanted?: string;
 }
 
-/** Vier Hochformate für das Titelmotiv, Reihenfolge wie copy.cover.strips. */
-export const coverPhotos = [titelMotocross, titelTouren, titelDreieck, titelHelfer];
-
 export const photos = {
   motocross: { src: sprung, width: 1385, height: 867, position: '56% 45%' },
   motocrossDays: { src: kurve, width: 1424, height: 841, position: '62% 50%' },
   touring: { src: gruppe, width: 1424, height: 841, position: '60% 60%' },
-  event: { src: rennmotorrad, width: 1800, height: 1094, position: '46% 92%' },
-  eventCar: { src: trabant, width: 1600, height: 1067, position: '54% 62%' },
+  /** Titelbild für Einladung und ersten Screen. */
+  cover: { src: rennmotorrad, width: 1800, height: 1094 },
+  event: { src: trabant, width: 1600, height: 1067, position: '54% 74%' },
+  eventCar: { src: zuschauer, width: 1536, height: 880, position: '50% 40%' },
   training: { src: schulung, width: 1548, height: 772, position: '50% 60%' },
   nextEvent: { src: startZiel, width: 1200, height: 1500, position: '50% 12%' },
   simulator: { src: simulator, width: 900, height: 675, position: '50% 50%' },

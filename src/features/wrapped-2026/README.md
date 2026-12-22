@@ -6,7 +6,7 @@ Jahresrückblick unter `/wrapped/2026`, Einladung und Streifen auf der Startseit
 | --- | --- |
 | Texte in vier Sprachen | `content.ts` |
 | Zahlen, Zeiträume, Schalter | `config.ts` |
-| Fotos | Datei in `images/` ablegen, in `photos.ts` importieren (Titelstreifen Hochformat, sonst quer ab 1600 px) |
+| Fotos | Datei in `images/` ablegen, in `photos.ts` importieren (quer ab 1600 px, Titelbild unter `cover`) |
 | Farben, Größen, Bewegung | `wrapped.css`, alles unter `.w26` |
 
 ## Vor dem Veröffentlichen
@@ -24,4 +24,4 @@ Jahresrückblick unter `/wrapped/2026`, Einladung und Streifen auf der Startseit
 
 ## 13. Oberlausitzer Dreieck
 
-Die Ankündigung steht nach dem Ausblick. Texte unter `save` in `content.ts`, Bild unter `nextEvent` in `photos.ts`, Enddatum unter `saveTheDateUntil` in `config.ts`.
+Die Ankündigung ist der Schluss von Wrapped, nach der Startampel. Texte unter `finale` und `save` in `content.ts`, Bild unter `nextEvent` in `photos.ts`, Enddatum unter `saveTheDateUntil` in `config.ts`.

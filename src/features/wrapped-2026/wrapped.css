@@ -57,41 +57,59 @@
 .w26-statement .w26-chapter b { background: var(--ink); color: var(--yellow); }
 .w26-text--big { font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.45; max-width: 40rem; }
 
-/* Titelmotiv: vier Streifen, ein Jahr */
-.w26-cover { display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 100svh; background: var(--blue); overflow: clip; }
-.w26-cover__strips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; min-height: 240px; }
-.w26-cover__strips div { position: relative; overflow: hidden; }
-.w26-cover__strips img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.w26-cover__strips span { position: absolute; left: 0; bottom: 0; padding: 5px 8px; background: var(--yellow); color: var(--ink); font-size: clamp(0.8125rem, 1.2vw, 1.0625rem); font-weight: 700; line-height: 1.25; }
-.w26-cover__copy { position: relative; display: grid; align-content: end; gap: 1rem; padding: 20px var(--gutter) clamp(24px, 5svh, 56px); }
-.w26-cover__lockup { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 1rem; }
-.w26-cover__crest { width: clamp(68px, 19vw, 104px); height: auto; }
-.w26-cover__lockup .w26-text { font-weight: 600; line-height: 1.35; max-width: 17em; }
-.w26-cover__title { --n: min(41vw, 27svh); font-size: calc(var(--n) * 0.375); line-height: 1; white-space: nowrap; }
+/* Titelmotiv: Foto läuft ins dunkle Blau, darauf die große gelbe 2026. Wie Slide 1. */
+.w26-cover { position: relative; display: grid; align-items: end; min-height: 100svh; background: var(--navy); overflow: clip; }
+.w26-cover__photo { position: absolute; inset: 0 0 auto; height: 62svh; overflow: hidden; }
+.w26-cover__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 47% 70%; }
+.w26-cover__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(10 24 56 / 0.15), rgb(10 24 56 / 0) 30%, rgb(10 24 56 / 0.55) 74%, var(--navy)); }
+.w26-cover__crest { position: absolute; left: var(--gutter); top: 72px; width: clamp(64px, 17vw, 96px); height: auto; }
+.w26-invite .w26-cover__crest { top: 14px; }
+.w26-cover__copy { position: relative; padding: 0 var(--gutter) clamp(22px, 4.5svh, 52px); }
+.w26-cover__title { --n: min(40.5vw, 27svh); font-size: calc(var(--n) * 0.375); line-height: 1; white-space: nowrap; }
 .w26-cover__title > span { display: block; }
-.w26-cover__title .w26-cover__year { display: flex; font-size: var(--n); line-height: 1.12; letter-spacing: -0.035em; color: var(--yellow); margin-left: -0.03em; }
+.w26-cover__title .w26-cover__year { display: flex; font-size: var(--n); line-height: 1.12; letter-spacing: -0.025em; color: var(--yellow); margin: -0.05em 0 0 -0.03em; }
 .w26-cover__digit { display: inline-block; height: 1.12em; overflow: hidden; padding-right: 0.04em; }
 .w26-cover__digit i { display: block; font-style: normal; height: 1.12em; transform: translateY(-1.12em); }
-.w26-cover__foot { min-height: 56px; display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.25rem; }
+.w26-cover__line { margin: 0; max-width: 17em; font: 700 clamp(1.375rem, 6.2vw, 2.5rem) / 1.15 var(--display); text-transform: uppercase; letter-spacing: -0.01em; text-wrap: balance; }
+.w26-cover__text { margin: 0.6rem 0 0; max-width: 24em; font-size: 1.0625rem; font-weight: 500; line-height: 1.4; }
+.w26-cover__foot { min-height: 56px; display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.25rem; }
 @media (min-width: 860px) and (min-aspect-ratio: 1/1) {
-  .w26-cover { grid-template: minmax(0, 1fr) / minmax(0, 47fr) minmax(0, 53fr); }
-  .w26-cover__strips { order: 1; gap: 8px; }
-  .w26-cover__copy { align-content: space-between; }
-  .w26-cover__copy { padding-top: 48px; }
-  .w26-experience .w26-cover__copy { padding-top: 88px; }
-  .w26-cover__crest { width: min(11vw, 20svh); }
-  .w26-cover__title { --n: min(17.4vw, 40svh); }
+  .w26-cover__photo { inset: 0 0 0 36%; height: auto; }
+  .w26-cover__photo img { object-position: 46% 100%; }
+  .w26-cover__photo::after { background: linear-gradient(90deg, var(--navy), rgb(10 24 56 / 0.35) 26%, rgb(10 24 56 / 0) 50%), linear-gradient(transparent 70%, rgb(10 24 56 / 0.55)); }
+  .w26-cover__crest, .w26-invite .w26-cover__crest { left: auto; right: var(--gutter); top: 88px; width: min(9vw, 17svh); }
+  .w26-cover__title { --n: min(21vw, calc((100svh - 330px) / 1.5)); }
+  .w26-cover__line { font-size: clamp(1.5rem, 2.7vw, 2.75rem); }
+  .w26-cover__text { font-size: 1.1875rem; }
+}
+
+/* Zwei Tage und die anderen 363. Wie Slide 2. */
+.w26-intro { background: var(--navy); padding: clamp(64px, 11vh, 120px) var(--gutter); display: grid; gap: clamp(28px, 5vh, 52px); align-items: center; }
+.w26-intro .w26-title > span:nth-child(2) { color: var(--yellow); }
+.w26-yeardays { width: 100%; height: auto; display: block; }
+.w26-yeardays text { font: 600 30px Barlow, system-ui, sans-serif; fill: #fff; }
+.w26-yeardays path { stroke: #3d62b8; stroke-width: 11; fill: none; }
+.w26-yeardays rect { fill: var(--yellow); transform-box: fill-box; transform-origin: center; }
+.w26-motion .w26-yeardays rect { transform: scaleY(0); transition: transform 0.7s var(--out) 0.75s; }
+.w26-motion .w26-yeardays.is-in rect { transform: none; }
+.w26-intro__copy { display: grid; gap: 1rem; }
+.w26-intro__question { margin: 0; font: 700 clamp(2.125rem, 9.2vw, 4rem) / 1.06 var(--display); letter-spacing: -0.015em; text-transform: uppercase; }
+@media (min-width: 900px) {
+  .w26-intro { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(40px, 5vw, 96px); min-height: 100svh; align-content: center; row-gap: clamp(24px, 5vh, 56px); }
+  .w26-intro .w26-title { font-size: clamp(2.75rem, 5.4vw, 6rem); align-self: end; }
+  .w26-yeardays { grid-column: 2; grid-row: 1 / span 2; }
+  .w26-intro__copy { align-self: start; }
+  .w26-intro__question { font-size: clamp(2rem, 3.4vw, 3.75rem); }
 }
 
 /* Einladung */
-.w26-invite { position: fixed; inset: 0; z-index: 50; overflow-y: auto; overscroll-behavior: contain; background: var(--blue); animation: w26-from-logo 0.72s var(--out) both; }
+.w26-invite { position: fixed; inset: 0; z-index: 50; overflow-y: auto; overscroll-behavior: contain; background: var(--navy); animation: w26-from-logo 0.72s var(--out) both; }
 /* Gleiche Ebene wie Header und Cookie-Hinweis. Durch die Reihenfolge im Dokument liegt die Einladung
    über dem Header, der Cookie-Hinweis aber über der Einladung. Sie macht ihm unten Platz. */
 .w26-invite[data-cookie-banner] .w26-cover { min-height: calc(100svh - 236px); margin-bottom: 236px; }
-.w26-invite[data-cookie-banner] .w26-cover__strips { min-height: 150px; }
 .w26-invite[data-cookie-banner] .w26-cover__title { --n: min(34vw, 18svh); }
 @media (min-width: 768px) { .w26-invite[data-cookie-banner] .w26-cover { min-height: calc(100svh - 110px); margin-bottom: 110px; } }
-@media (min-width: 860px) and (min-aspect-ratio: 1/1) { .w26-invite[data-cookie-banner] .w26-cover__title { --n: min(17.4vw, 32svh); } }
+@media (min-width: 860px) and (min-aspect-ratio: 1/1) { .w26-invite[data-cookie-banner] .w26-cover__title { --n: min(19vw, calc((100svh - 440px) / 1.5)); } }
 .w26-invite.is-closing { animation: w26-to-teaser 0.62s cubic-bezier(0.7, 0, 0.2, 1) both; pointer-events: none; }
 .w26-invite__close {
   position: absolute; z-index: 2; right: 12px; top: 12px; min-height: 48px; padding: 0 16px;
@@ -99,15 +117,11 @@
 }
 .w26-invite__close:hover span { text-decoration: underline; text-underline-offset: 4px; }
 .w26-invite__close svg { width: 1.375rem; }
-.is-animated .w26-cover__strips div { animation: w26-strip-up 0.75s var(--out) calc(0.28s + var(--i) * 0.09s) both; }
-.is-animated .w26-cover__strips div:nth-child(even) { animation-name: w26-strip-down; }
-.is-animated .w26-cover__strips img { animation: w26-settle 1.6s var(--out) 0.3s both; }
-.is-animated .w26-cover__lockup { animation: w26-rise 0.7s var(--out) 0.35s both; }
+.is-animated .w26-cover__photo img { animation: w26-settle 1.8s var(--out) 0.2s both; }
+.is-animated .w26-cover__line, .is-animated .w26-cover__text { animation: w26-rise 0.7s var(--out) 0.4s both; }
 .is-animated .w26-cover__title { animation: w26-rise 0.7s var(--out) 0.2s both; }
 .is-animated .w26-cover__foot { animation: w26-rise 0.6s var(--out) 0.5s both; }
 .is-animated .w26-cover__digit i { animation: w26-digit 0.6s cubic-bezier(0.7, 0, 0.2, 1) 1.05s both; }
-@keyframes w26-strip-up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
-@keyframes w26-strip-down { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 @keyframes w26-settle { from { transform: scale(1.22); } }
 @keyframes w26-digit { from { transform: translateY(0); } }
 @keyframes w26-rise { from { opacity: 0; transform: translateY(40px); } }
@@ -284,6 +298,17 @@
   .w26-save > img { height: 100%; min-height: 90svh; }
 }
 
+/* Startampel: fünf Lichter gehen an, dann aus, dann kommt der Termin */
+.w26-tension { height: 280svh; background: var(--deep); }
+.w26-tension__stage { position: sticky; top: 56px; height: calc(100svh - 56px); padding: clamp(24px, 6vh, 72px) var(--gutter); display: grid; align-content: center; gap: clamp(32px, 8vh, 88px); }
+.w26-tension__lamps { display: flex; justify-content: space-between; max-width: 1000px; gap: clamp(8px, 2vw, 32px); }
+.w26-tension__lamps span { position: relative; flex: 0 1 150px; aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / 0.1); }
+.w26-tension__lamps span::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 clamp(24px, 5vw, 80px) rgb(255 204 0 / 0.6); opacity: min(clamp(0, (var(--p) - 0.1 - var(--i) * 0.12) / 0.03, 1), clamp(0, (0.9 - var(--p)) / 0.02, 1)); }
+.w26-tension__title { margin: 0; font: 700 min(11.4vw, 23svh, 11.5rem) / 1.05 var(--display); letter-spacing: -0.02em; text-transform: uppercase; }
+.w26-tension__title span { display: block; white-space: nowrap; }
+.w26-tension__title span:first-child { color: var(--yellow); }
+.w26-tension__ready { margin: 0; font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 700; opacity: clamp(0, (var(--p) - 0.66) / 0.05, 1); }
+
 /* Lichter */
 .w26-lights { height: 300svh; background: linear-gradient(var(--navy), var(--deep) 40%); }
 .w26-lights__stage { position: sticky; top: 56px; height: calc(100svh - 56px); padding: clamp(24px, 5vh, 56px) var(--gutter); display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(16px, 3vh, 32px); }
@@ -293,8 +318,8 @@
 .w26-lights__count span { font: 700 clamp(2rem, 4vw, 3.25rem) / 1 var(--display); color: var(--yellow); font-variant-numeric: tabular-nums; }
 .w26-lights__field { position: relative; margin-inline: calc(var(--gutter) * -0.5); }
 .w26-lights__field canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.w26-outro { position: relative; background: radial-gradient(90% 60% at 50% 0%, rgb(255 204 0 / 0.2), transparent 70%) var(--deep); padding: clamp(72px, 13vh, 150px) var(--gutter) 40px; display: grid; gap: clamp(36px, 6vh, 64px); }
-.w26-outro__title { font-size: clamp(2.75rem, 14.5vw, 13rem); line-height: 1; color: var(--yellow); }
+.w26-outro { position: relative; background: radial-gradient(90% 60% at 50% 0%, rgb(255 204 0 / 0.2), transparent 70%) var(--deep); padding: clamp(72px, 13vh, 150px) var(--gutter) clamp(72px, 13vh, 150px); display: grid; gap: clamp(36px, 6vh, 64px); }
+.w26-outro__title { font-size: clamp(3rem, 12.5vw, 10.5rem); text-wrap: balance; line-height: 1; color: var(--yellow); }
 .w26-outro__copy { display: grid; gap: 1.25rem; }
 .w26-outro__sign { margin: 0; font-size: 1.125rem; font-weight: 700; }
 .w26-outro__end { display: flex; align-items: center; gap: clamp(1.25rem, 3vw, 2.5rem); }
@@ -304,13 +329,16 @@
 .w26-outro__legal { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2rem; padding-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / 0.25); }
 .w26-outro__legal a { color: rgb(255 255 255 / 0.85); min-height: 44px; display: inline-flex; align-items: center; }
 @media (min-width: 900px) { .w26-outro__copy { margin-left: 40%; } }
+.w26-end { background: var(--deep); padding: clamp(56px, 10vh, 110px) var(--gutter) 40px; display: grid; gap: clamp(36px, 6vh, 64px); }
 
 .w26-placeholder { display: grid; place-content: center; gap: 0.25rem; text-align: center; min-height: 260px; padding: 2rem; border: 2px dashed currentColor; opacity: 0.75; font-size: 1rem; }
 .w26-placeholder strong { font-size: 1.25rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .w26, .w26 *, .w26 *::before, .w26 *::after { animation: none !important; transition: none !important; }
-  .w26-burst, .w26-community, .w26-lights { height: auto; }
+  .w26-burst, .w26-community, .w26-lights, .w26-tension { height: auto; }
+  .w26-tension__lamps span::after { opacity: 1; }
+  .w26-tension__stage { position: static; height: auto; padding-block: 96px; }
   .w26-community__stage, .w26-lights__stage { position: static; }
 }
 
