@@ -285,7 +285,7 @@
 /* Menschen */
 .w26-people { background: #fff; color: var(--ink); padding: clamp(80px, 14vh, 150px) var(--gutter); display: grid; gap: clamp(40px, 7vh, 80px); }
 .w26-people__dates { display: grid; gap: 3rem; }
-.w26-people__dates img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 1.75rem; }
+.w26-people__dates img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; margin-bottom: 1.75rem; }
 .w26-helpers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; background: var(--navy); }
 .w26-helpers img { display: block; width: 100%; height: clamp(220px, 78svh, 860px); max-height: 62vw; object-fit: cover; }
 @media (min-width: 760px) { .w26-helpers { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .w26-helpers img { max-height: 40vw; } }
