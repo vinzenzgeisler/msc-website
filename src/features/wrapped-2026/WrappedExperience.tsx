@@ -228,7 +228,7 @@ export function WrappedExperience({ greeting = isGreetingSeason() }: WrappedExpe
           </section>
           <div className="w26-event__gallery">
             <Photo id="event" alt={copy.event.alt} wantedLabel={placeholder} />
-            <Photo id="eventGrid" alt={copy.event.altGrid} wantedLabel={placeholder} />
+            <Photo id="eventTrabant" alt={copy.event.altTrabant} wantedLabel={placeholder} />
             <Photo id="eventCar" alt={copy.event.altCar} wantedLabel={placeholder} />
           </div>
           <section className="w26-event__prep">
