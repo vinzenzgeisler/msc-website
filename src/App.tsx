@@ -34,6 +34,10 @@ import NewsletterPage from "./pages/NewsletterPage";
 import NewsletterConfirmPage from "./pages/NewsletterConfirmPage";
 import NewsletterUnsubscribePage from "./pages/NewsletterUnsubscribePage";
 import NotFound from "./pages/NotFound";
+import { lazy, Suspense } from "react";
+
+// Eigenes Bundle: Wer Wrapped nicht öffnet, lädt es auch nicht.
+const Wrapped2026Page = lazy(() => import("./pages/Wrapped2026Page"));
 
 // Admin Pages
 import LoginPage from "./pages/admin/LoginPage";
@@ -110,6 +114,10 @@ const App = () => (
               <Route path="/newsletter/confirm" element={<NewsletterConfirmPage />} />
               <Route path="/newsletter/unsubscribe" element={<NewsletterUnsubscribePage />} />
               
+              {/* Jahresrückblick */}
+              <Route path="/wrapped/2026" element={<Suspense fallback={<div className="min-h-screen bg-primary" />}><Wrapped2026Page /></Suspense>} />
+              <Route path="/wrapped" element={<Navigate to="/wrapped/2026" replace />} />
+
               {/* Admin Pages */}
               <Route path="/admin/login" element={<LoginPage />} />
               <Route path="/admin/forgot-password" element={<ForgotPasswordPage />} />

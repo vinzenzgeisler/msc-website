@@ -59,6 +59,42 @@ async function generateNewsletterPage(distDir, shell) {
   await writeFile(path.join(outputDir, 'index.html'), injectHead(shell, tags), 'utf8');
 }
 
+async function generateWrappedPage(distDir, shell) {
+  const socialTitle = 'MSC Wrapped 2026';
+  const description = 'Der Jahresrückblick des MSC Oberlausitzer Dreiländereck. Motocross, Motorradtouren, 12. Oberlausitzer Dreieck und Vereinsleben auf einen Blick.';
+  const canonicalUrl = `${SITE_URL}/wrapped/2026`;
+  const imageUrl = `${SITE_URL}/wrapped/2026/og.jpg`;
+  let html = injectHead(shell, [
+    `<title>${escapeHtml(`${socialTitle} | ${SITE_NAME}`)}</title>`,
+    `<link rel="canonical" href="${canonicalUrl}" />`,
+  ]);
+  [
+    ['name', 'description', description],
+    ['name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'],
+    ['property', 'og:locale', 'de_DE'],
+    ['property', 'og:site_name', SITE_NAME],
+    ['property', 'og:type', 'article'],
+    ['property', 'og:title', socialTitle],
+    ['property', 'og:description', description],
+    ['property', 'og:url', canonicalUrl],
+    ['property', 'og:image', imageUrl],
+    ['property', 'og:image:secure_url', imageUrl],
+    ['property', 'og:image:type', 'image/jpeg'],
+    ['property', 'og:image:width', '1200'],
+    ['property', 'og:image:height', '630'],
+    ['property', 'og:image:alt', description],
+    ['name', 'twitter:card', 'summary_large_image'],
+    ['name', 'twitter:title', socialTitle],
+    ['name', 'twitter:description', description],
+    ['name', 'twitter:image', imageUrl],
+    ['name', 'twitter:image:alt', description],
+  ].forEach(([attribute, name, content]) => { html = setMetaTag(html, attribute, name, content); });
+
+  const outputDir = path.join(distDir, 'wrapped', '2026');
+  await mkdir(outputDir, { recursive: true });
+  await writeFile(path.join(outputDir, 'index.html'), html, 'utf8');
+}
+
 function setMetaTag(html, attribute, name, content) {
   const pattern = new RegExp(`<meta\\s+${attribute}=["']${name}["'][^>]*>`, 'i');
   const tag = `<meta ${attribute}="${name}" content="${escapeHtml(content)}" />`;
@@ -105,4 +141,6 @@ const distDir = path.resolve(scriptDir, '..', 'dist');
 const shell = await readFile(path.join(distDir, 'index.html'), 'utf8');
 await generateNewsletterPage(distDir, shell);
 const normalizedPages = await normalizeSocialPreviewImages(distDir);
+// Nach der Normalisierung, damit das eigene Vorschaubild erhalten bleibt.
+await generateWrappedPage(distDir, shell);
 console.log(`[static-social-pages] wrote /newsletter and applied the club logo to ${normalizedPages} HTML pages`);
