@@ -39,7 +39,7 @@ export const photos = {
   nextEvent: { src: startreihe, width: 1388, height: 1500, position: '50% 80%' },
   simulator: { src: simulator, width: 900, height: 675, position: '50% 50%' },
   thanks: { src: danke, width: 1500, height: 765, position: '50% 60%' },
-  christmas: { src: feier, width: 570, height: 400, position: '50% 50%' },
+  christmas: { src: feier, width: 1600, height: 739, position: '50% 50%' },
   helperTrack: { src: strecke, width: 800, height: 1067, position: '50% 20%' },
   helperPair: { src: paar, width: 800, height: 1067, position: '50% 10%' },
   helperJoy: { src: freude, width: 800, height: 800, position: '50% 30%' },
