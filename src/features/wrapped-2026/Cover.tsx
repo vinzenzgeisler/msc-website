@@ -21,13 +21,14 @@ export function Cover({ copy, animate = false, headingId, as: Heading = 'h1', ch
       </div>
       <img className="w26-cover__crest" src={crest} alt="" width="252" height="270" />
       <div className="w26-cover__copy">
-        <Heading id={headingId} tabIndex={headingId ? -1 : undefined} className="w26-cover__title">
-          <span className="sr-only">{`${copy.cover.title} 2026`}</span>
-          <span aria-hidden="true">{copy.cover.title}</span>
-          <span aria-hidden="true" className="w26-cover__year">
+        {/* Eigene Überschrift, damit Suchmaschinen und Screenreader nicht "20256" lesen. */}
+        <Heading id={headingId} tabIndex={headingId ? -1 : undefined} className="sr-only">{`${copy.cover.title} 2026`}</Heading>
+        <div className="w26-cover__title" aria-hidden="true">
+          <span>{copy.cover.title}</span>
+          <span className="w26-cover__year">
             202<span className="w26-cover__digit"><i>5</i><i>6</i></span>
           </span>
-        </Heading>
+        </div>
         <p className="w26-cover__line">{copy.cover.line}</p>
         <p className="w26-cover__text">{copy.cover.text}</p>
         <div className="w26-cover__foot">{children}</div>
