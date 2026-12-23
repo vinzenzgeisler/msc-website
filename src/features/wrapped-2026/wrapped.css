@@ -327,6 +327,18 @@
 .w26-tension__title span { display: block; white-space: nowrap; }
 .w26-tension__title span:first-child { color: var(--yellow); }
 .w26-tension__ready { margin: 0; font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 700; opacity: clamp(0, (var(--p) - 0.66) / 0.05, 1); }
+/* Am Handy kein Festhalten: Die Lampen gehen von selbst an, danach folgt direkt der Termin ohne Foto. */
+@media (max-width: 899px) {
+  .w26-tension { height: auto; }
+  .w26-tension__stage { position: static; height: auto; min-height: 78svh; }
+  .w26-motion .w26-tension__lamps[data-reveal] { opacity: 1; transform: none; }
+  .w26-tension__lamps span::after, .w26-tension__ready { opacity: 1; }
+  .w26-motion .w26-tension__lamps span::after, .w26-motion .w26-tension__ready { opacity: 0; }
+  .w26-motion .w26-tension__lamps.is-in span::after { animation: w26-lamp 0.12s linear calc(0.5s + var(--i) * 0.28s) both; }
+  .w26-motion .w26-tension__lamps.is-in ~ .w26-tension__ready { animation: w26-lamp 0.3s ease-out 1.9s both; }
+  .w26-save > img { display: none; }
+}
+@keyframes w26-lamp { from { opacity: 0; } to { opacity: 1; } }
 
 /* Lichter */
 .w26-lights { height: 300svh; background: linear-gradient(var(--navy), var(--deep) 40%); }
