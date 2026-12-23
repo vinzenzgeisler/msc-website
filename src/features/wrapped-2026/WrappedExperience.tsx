@@ -348,7 +348,7 @@ export function WrappedExperience({ greeting = isGreetingSeason() }: WrappedExpe
         {isSaveTheDateSeason() && (
           <section className="w26-tension" data-scene data-chapter="">
             <div className="w26-tension__stage">
-              <div className="w26-tension__lamps" aria-hidden="true">
+              <div className="w26-tension__lamps" aria-hidden="true" data-reveal>
                 {Array.from({ length: 5 }, (_, lamp) => <span key={lamp} style={{ ['--i' as string]: lamp }} />)}
               </div>
               <h2 className="w26-tension__title">
