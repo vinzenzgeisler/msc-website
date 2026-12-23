@@ -7,6 +7,7 @@ import { isInviteSeason, WRAPPED_PATH } from './config';
 import { wrappedCopy } from './content';
 import { Cover } from './Cover';
 import { hasSeenInvite, rememberInvite } from './storage';
+import { usePhotoGuard } from './usePhotoGuard';
 import './wrapped.css';
 
 const CLOSE_MS = 620;
@@ -19,6 +20,7 @@ export function WrappedInvite() {
   const { locale } = useLanguage();
   const { isBannerVisible } = useConsent();
   const navigate = useNavigate();
+  usePhotoGuard();
   const copy = wrappedCopy[locale];
   const [state, setState] = useState<'open' | 'closing' | 'closed'>(() =>
     isInviteSeason() && !hasSeenInvite() ? 'open' : 'closed',

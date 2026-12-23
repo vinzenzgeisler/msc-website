@@ -14,6 +14,7 @@ import { EventFilm } from './EventFilm';
 import { YearDays } from './YearDays';
 import { YearField } from './YearField';
 import { YearStrip } from './YearStrip';
+import { usePhotoGuard } from './usePhotoGuard';
 import './wrapped.css';
 
 function Photo({ id, alt, className = '', wantedLabel }: { id: PhotoKey; alt: string; className?: string; wantedLabel: string }) {
@@ -50,6 +51,7 @@ export interface WrappedExperienceProps {
 }
 
 export function WrappedExperience({ greeting = isGreetingSeason() }: WrappedExperienceProps) {
+  usePhotoGuard();
   const { locale } = useLanguage();
   const copy = wrappedCopy[locale];
   const root = useRef<HTMLDivElement>(null);

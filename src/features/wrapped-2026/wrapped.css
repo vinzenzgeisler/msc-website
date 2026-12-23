@@ -14,6 +14,8 @@
   color: #fff;
   font-family: Barlow, ui-sans-serif, system-ui, sans-serif;
 }
+/* Fotos lassen sich nicht ziehen oder per langem Druck speichern, siehe usePhotoGuard. */
+.w26 img, .w26 video { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
 .w26 *, .w26 *::before, .w26 *::after { min-width: 0; }
 .w26 :focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
 .w26 [tabindex='-1']:focus { outline: none; }
