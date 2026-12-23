@@ -3,9 +3,9 @@ import type { Locale } from '@/i18n/translations';
 /** Deutsch ist die Leitfassung. */
 const de = {
   seo: {
-    title: 'MSC Wrapped 2026',
+    title: 'MSC Wrapped 2026, der Jahresrückblick',
     description:
-      'Der Jahresrückblick des MSC Oberlausitzer Dreiländereck. Motocross, Motorradtouren, 12. Oberlausitzer Dreieck und Vereinsleben auf einen Blick.',
+      'Der Jahresrückblick 2026 vom MSC Oberlausitzer Dreiländereck. 12. Oberlausitzer Dreieck, Motocross, Touren und der Termin für 2027.',
   },
   ui: { back: 'Zur Website', placeholder: 'Foto folgt', of: 'von' },
   cover: {

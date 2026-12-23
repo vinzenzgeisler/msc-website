@@ -12,6 +12,11 @@
   ],
   "redirects": [
     {
+      "source": "/wrapped",
+      "destination": "/wrapped/2026",
+      "permanent": false
+    },
+    {
       "source": "/old",
       "destination": "/event",
       "permanent": true
@@ -53,6 +58,10 @@
     {
       "source": "/newsletter",
       "destination": "/newsletter/index.html"
+    },
+    {
+      "source": "/wrapped/2026",
+      "destination": "/wrapped/2026/index.html"
     },
     {
       "source": "/(.*)",

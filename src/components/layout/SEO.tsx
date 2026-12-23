@@ -139,13 +139,15 @@ function buildBreadcrumbStructuredData(pathname: string, title: string, locale: 
   let currentPath = '';
   segments.forEach((segment, index) => {
     currentPath += `/${segment}`;
+    // /wrapped leitet nur weiter und ist keine eigene Seite.
+    if (currentPath === '/wrapped') return;
     const mappedLabel = getBreadcrumbLabel(currentPath, locale, t);
     const isLast = index === segments.length - 1;
     const name = mappedLabel || (isLast ? title : segment);
 
     itemListElement.push({
       '@type': 'ListItem',
-      position: index + 2,
+      position: itemListElement.length + 1,
       name,
       item: toAbsoluteUrl(currentPath),
     });

@@ -59,14 +59,57 @@ async function generateNewsletterPage(distDir, shell) {
   await writeFile(path.join(outputDir, 'index.html'), injectHead(shell, tags), 'utf8');
 }
 
+// Kurzfassung für Suchmaschinen und Vorschaudienste ohne JavaScript. Fakten wie in content.ts.
+const wrappedFallback = `
+      <h1>MSC Wrapped 2026</h1>
+      <p>Das Jahr hinter dem Oberlausitzer Dreieck. Der Jahresrückblick deines MSC Oberlausitzer Dreiländereck.</p>
+      <h2>Das 12. Oberlausitzer Dreieck</h2>
+      <p>Am 12. und 13. September 2026 kamen über 3.000 Zuschauer an die Strecke, dazu rund 300 Fahrzeuge und 250 Starter. Rund 100 Helfer haben ehrenamtlich mit angepackt.</p>
+      <h2>Motocross in Hainewalde</h2>
+      <p>Auf unserer Motocross-Strecke in Hainewalde wird von April bis Oktober trainiert.</p>
+      <h2>Motorradtouristik</h2>
+      <p>2026 sind es 10 Motorradtouren geworden, zwei davon über vier Tage ins Altvatergebirge und in den Thüringer Wald.</p>
+      <h2>Rennsimulator</h2>
+      <p>Im Vereinshaus kannst du regelmäßig Rennsimulator fahren.</p>
+      <h2>Das 13. Oberlausitzer Dreieck</h2>
+      <p>Der nächste Termin steht. Das 13. Oberlausitzer Dreieck findet am 11. und 12. September 2027 statt.</p>
+      <p><a href="/event">Oberlausitzer Dreieck</a> <a href="/club/motocross">Motocross</a> <a href="/club/touring">Motorradtouristik</a> <a href="/club/membership">Mitglied werden</a> <a href="/">Startseite</a></p>
+    `;
+
 async function generateWrappedPage(distDir, shell) {
   const socialTitle = 'MSC Wrapped 2026';
-  const description = 'Der Jahresrückblick des MSC Oberlausitzer Dreiländereck. Motocross, Motorradtouren, 12. Oberlausitzer Dreieck und Vereinsleben auf einen Blick.';
+  const description = 'Der Jahresrückblick 2026 vom MSC Oberlausitzer Dreiländereck. 12. Oberlausitzer Dreieck, Motocross, Touren und der Termin für 2027.';
   const canonicalUrl = `${SITE_URL}/wrapped/2026`;
   const imageUrl = `${SITE_URL}/wrapped/2026/og.jpg`;
+  const organization = { '@type': 'Organization', name: SITE_NAME, url: SITE_URL };
+  const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: socialTitle,
+      description,
+      image: [imageUrl],
+      datePublished: '2026-12-23',
+      mainEntityOfPage: canonicalUrl,
+      author: organization,
+      publisher: organization,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Startseite', item: SITE_URL },
+        { '@type': 'ListItem', position: 2, name: `${socialTitle}, der Jahresrückblick`, item: canonicalUrl },
+      ],
+    },
+  ];
+  // Titelbild früh laden, es ist das größte Element auf dem ersten Bildschirm.
+  const cover = (await readdir(path.join(distDir, 'assets'))).find((name) => /^dreieck-rennmotorrad-.*\.webp$/.test(name));
   let html = injectHead(shell, [
-    `<title>${escapeHtml(`${socialTitle} | ${SITE_NAME}`)}</title>`,
+    `<title>${escapeHtml(`${socialTitle}, der Jahresrückblick | ${SITE_NAME}`)}</title>`,
     `<link rel="canonical" href="${canonicalUrl}" />`,
+    ...(cover ? [`<link rel="preload" as="image" type="image/webp" href="/assets/${cover}" fetchpriority="high" />`] : []),
+    ...structuredData.map((entry) => `<script type="application/ld+json">${JSON.stringify(entry).replace(/</g, '\\u003c')}</script>`),
   ]);
   [
     ['name', 'description', description],
@@ -89,6 +132,13 @@ async function generateWrappedPage(distDir, shell) {
     ['name', 'twitter:image', imageUrl],
     ['name', 'twitter:image:alt', description],
   ].forEach(([attribute, name, content]) => { html = setMetaTag(html, attribute, name, content); });
+
+  // react-helmet-async übernimmt markierte Tags beim Start, sonst stünden sie doppelt im Head.
+  html = html
+    .replace(/<meta (?=(?:name="(?:description|robots|twitter:)|property="))/g, '<meta data-rh="true" ')
+    .replace('<link rel="canonical"', '<link data-rh="true" rel="canonical"')
+    .replaceAll('<script type="application/ld+json"', '<script data-rh="true" type="application/ld+json"')
+    .replace('<div id="root"></div>', `<div id="root"></div>\n    <noscript>${wrappedFallback}</noscript>`);
 
   const outputDir = path.join(distDir, 'wrapped', '2026');
   await mkdir(outputDir, { recursive: true });
