@@ -11,7 +11,7 @@ Jahresrückblick unter `/wrapped/2026`, Einladung und Streifen auf der Startseit
 
 ## Vor dem Veröffentlichen
 
-1. Motocross und Touren sind Archivfotos. Fotos vom 12. Oberlausitzer Dreieck © L. Schneider, der Nachweis steht im Fußbereich.
+1. Fotos vom 12. Oberlausitzer Dreieck © L. Schneider, der Nachweis steht im Fußbereich.
 2. Speicherschlüssel `msc-wrapped-2026` in der Datenschutzerklärung ergänzen.
 
 ## Was von selbst passiert
@@ -25,3 +25,7 @@ Jahresrückblick unter `/wrapped/2026`, Einladung und Streifen auf der Startseit
 ## 13. Oberlausitzer Dreieck
 
 Die Ankündigung ist der Schluss von Wrapped, nach der Startampel. Texte unter `finale` und `save` in `content.ts`, Bild unter `nextEvent` in `photos.ts`, Enddatum unter `saveTheDateUntil` in `config.ts`.
+
+## Aftermovie
+
+`EventFilm.tsx` nutzt dieselben Dateien wie der Hero der Startseite (`public/media/aftermovie-2026-*`). Der Knopf öffnet den bestehenden Dialog mit dem vollständigen Film.

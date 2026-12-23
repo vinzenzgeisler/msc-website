@@ -9,6 +9,8 @@ import crest from './images/wappen.webp';
 import { photos, type PhotoKey } from './photos';
 import { ReactionTest } from './ReactionTest';
 import { useScrollScenes } from './useScrollScenes';
+import { AftermovieButton } from '@/components/event/AftermovieDialog';
+import { EventFilm } from './EventFilm';
 import { YearDays } from './YearDays';
 import { YearField } from './YearField';
 import { YearStrip } from './YearStrip';
@@ -202,20 +204,19 @@ export function WrappedExperience({ greeting = isGreetingSeason() }: WrappedExpe
           </div>
           <figure className="w26-touring__photo" data-scene>
             <Photo id="touring" alt={copy.touring.alt} wantedLabel={placeholder} />
-            <figcaption>{copy.ui.archive}</figcaption>
           </figure>
         </section>
 
         {/* 3. Oberlausitzer Dreieck */}
-        <section id="w26-event" className="w26-event" data-chapter="event">
-          <figure className="w26-event__photo">
-            <Photo id="event" alt={copy.event.alt} wantedLabel={placeholder} />
-          </figure>
-          <div className="w26-event__copy">
+        <div id="w26-event" className="w26-event" data-chapter="event">
+          <EventFilm>
             {chapterLabel('event')}
             <h2 className="w26-title">{copy.event.title}</h2>
             <p className="w26-date">{copy.event.date}</p>
-            <p className="w26-text">{copy.event.text}</p>
+            <AftermovieButton className="w26-button w26-button--film" />
+          </EventFilm>
+          <section className="w26-event__copy">
+            <p className="w26-text w26-text--big">{copy.event.text}</p>
             <dl>
               {copy.event.list.map((item) => (
                 <div key={item.label}>
@@ -224,16 +225,20 @@ export function WrappedExperience({ greeting = isGreetingSeason() }: WrappedExpe
                 </div>
               ))}
             </dl>
-          </div>
-          <div className="w26-event__pair">
+          </section>
+          <div className="w26-event__gallery">
+            <Photo id="event" alt={copy.event.alt} wantedLabel={placeholder} />
+            <Photo id="eventGrid" alt={copy.event.altGrid} wantedLabel={placeholder} />
             <Photo id="eventCar" alt={copy.event.altCar} wantedLabel={placeholder} />
+          </div>
+          <section className="w26-event__prep">
             <Photo id="training" alt={copy.event.altPrep} wantedLabel={placeholder} />
-          </div>
-          <div className="w26-event__prep">
-            <h3 className="w26-subtitle">{copy.event.prepTitle}</h3>
-            <p className="w26-text">{copy.event.prep}</p>
-          </div>
-        </section>
+            <div>
+              <h3 className="w26-subtitle">{copy.event.prepTitle}</h3>
+              <p className="w26-text">{copy.event.prep}</p>
+            </div>
+          </section>
+        </div>
 
         {/* 4. Simulator */}
         <section id="w26-simulator" className="w26-simulator" data-chapter="simulator">
@@ -277,7 +282,7 @@ export function WrappedExperience({ greeting = isGreetingSeason() }: WrappedExpe
             <p className="w26-text w26-text--big">{copy.people.text}</p>
           </section>
           <div className="w26-helpers">
-            {(['helperTrack', 'helperPair', 'helperLead'] as const).map((id, index) => (
+            {(['helperTrack', 'helperPair', 'helperJoy', 'helperLead'] as const).map((id, index) => (
               <Photo key={id} id={id} alt={copy.people.altHelpers[index]} wantedLabel={placeholder} />
             ))}
           </div>

@@ -35,11 +35,14 @@ import {
   resolveEventPhase,
   resolveLiveScheduleState,
 } from "@/lib/event-hub";
+import { daysUntilNextMainEvent, isNextMainEventAhead, nextMainEvent } from "@/lib/next-main-event";
 import type { EventSchedule } from "@/integrations/pocketbase/client";
 import {
   AlertTriangle,
+  ArrowDown,
   ArrowRight,
   BedDouble,
+  CalendarDays,
   Camera,
   ChevronDown,
   ChevronLeft,
@@ -326,10 +329,88 @@ export default function EventHubPage() {
       auctionCta: "Zobacz wynik aukcji",
     },
   });
+  const showNext = phase === "post" && isNextMainEventAhead(now);
+  const nextCopy = localize(locale, {
+    de: {
+      status: "Nächster Termin",
+      date: "11./12. September 2027",
+      description: "Der Termin steht. Das nächste Oberlausitzer Dreieck findet wieder in Saalendorf, Jonsdorf und Waltersdorf statt. Alle weiteren Informationen folgen hier.",
+      review: "Rückblick 2026",
+      reviewTitle: "Das war das 12. Oberlausitzer Dreieck",
+      dateLabel: "Termin",
+      dateShort: "11. und 12.09.2027",
+      startsIn: "Noch",
+      days: "Tage",
+      track: "Strecke",
+      trackValue: "5,9 Kilometer",
+      place: "Ort",
+      placeValue: "Zittauer Gebirge",
+    },
+    en: {
+      status: "Next date",
+      date: "11/12 September 2027",
+      description: "The date is set. The next Oberlausitzer Dreieck will again take place in Saalendorf, Jonsdorf and Waltersdorf. All further information will follow here.",
+      review: "2026 review",
+      reviewTitle: "Looking back at the 12th Oberlausitzer Dreieck",
+      dateLabel: "Date",
+      dateShort: "11 and 12 Sept 2027",
+      startsIn: "Still",
+      days: "days to go",
+      track: "Course",
+      trackValue: "5.9 kilometres",
+      place: "Location",
+      placeValue: "Zittau Mountains",
+    },
+    cz: {
+      status: "Příští termín",
+      date: "11./12. září 2027",
+      description: "Termín je jasný. Příští Oberlausitzer Dreieck se opět uskuteční v Saalendorfu, Jonsdorfu a Waltersdorfu. Další informace zveřejníme zde.",
+      review: "Ohlédnutí za rokem 2026",
+      reviewTitle: "Takový byl 12. Oberlausitzer Dreieck",
+      dateLabel: "Termín",
+      dateShort: "11. a 12. 9. 2027",
+      startsIn: "Zbývá",
+      days: "dní",
+      track: "Trať",
+      trackValue: "5,9 kilometru",
+      place: "Místo",
+      placeValue: "Žitavské hory",
+    },
+    pl: {
+      status: "Następny termin",
+      date: "11/12 września 2027",
+      description: "Termin jest już znany. Następny Oberlausitzer Dreieck ponownie odbędzie się w Saalendorfie, Jonsdorfie i Waltersdorfie. Dalsze informacje pojawią się tutaj.",
+      review: "Podsumowanie 2026",
+      reviewTitle: "Tak było na 12. Oberlausitzer Dreieck",
+      dateLabel: "Termin",
+      dateShort: "11 i 12.09.2027",
+      startsIn: "Jeszcze",
+      days: "dni",
+      track: "Trasa",
+      trackValue: "5,9 kilometra",
+      place: "Miejsce",
+      placeValue: "Góry Żytawskie",
+    },
+  });
   const dateText = event
     ? `${format(new Date(event.start_dt), "d.", { locale: dateLocale })}/${format(new Date(event.end_dt || event.start_dt), "d. MMMM yyyy", { locale: dateLocale })}`
     : "12./13. September 2026";
-  const schema = event
+  const schema = showNext
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        name: nextMainEvent.title,
+        startDate: nextMainEvent.startDate,
+        endDate: nextMainEvent.endDate,
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        eventStatus: "https://schema.org/EventScheduled",
+        location: { "@type": "Place", name: nextMainEvent.location },
+        organizer: {
+          "@type": "Organization",
+          name: settings?.site_name || "MSC Oberlausitzer Dreiländereck e.V.",
+        },
+      }
+    : event
     ? {
         "@context": "https://schema.org",
         "@type": "Event",
@@ -385,8 +466,8 @@ export default function EventHubPage() {
 
   return (
     <MainLayout
-      title={event?.title || "Oberlausitzer Dreieck"}
-      description={event?.description || undefined}
+      title={showNext ? nextMainEvent.title : event?.title || "Oberlausitzer Dreieck"}
+      description={showNext ? `${nextCopy.date}. ${nextCopy.description}` : event?.description || undefined}
       canonicalPath="/event"
       structuredData={schema}
     >
@@ -458,19 +539,28 @@ export default function EventHubPage() {
                     ? "Demnächst"
                     : phase === "live"
                       ? "Live"
-                      : "Rückblick"}
+                      : showNext
+                        ? nextCopy.status
+                        : "Rückblick"}
                 </span>
                 <span className="h-4 w-px bg-white/40" />
-                <span className="text-white/80">{dateText}</span>
+                <span className="text-white/80">{showNext ? nextCopy.date : dateText}</span>
               </div>
               <h1 className="max-w-4xl text-4xl font-black uppercase leading-[0.98] sm:text-6xl md:text-7xl">
-                {event?.title || "Oberlausitzer Dreieck"}
+                {showNext ? nextMainEvent.title : event?.title || "Oberlausitzer Dreieck"}
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-white/90 md:text-lg">
-                {phase === "post" ? postCopy.description : event?.description ||
+                {showNext ? nextCopy.description : phase === "post" ? postCopy.description : event?.description ||
                   "Historischer Motorsport auf der legendären Strecke im Zittauer Gebirge."}
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
+                {showNext && (
+                  <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90" asChild>
+                    <a href="#review">
+                      {nextCopy.review} <ArrowDown className="ml-2 h-4 w-4" />
+                    </a>
+                  </Button>
+                )}
                 {phase === "post" ? (
                   <Button
                     size="lg"
@@ -515,6 +605,16 @@ export default function EventHubPage() {
           )}
         </div>
       </section>
+      {showNext && (
+        <section className="bg-background">
+          <div className="container grid max-w-5xl grid-cols-2 border-b border-border md:grid-cols-4">
+            <Fact icon={CalendarDays} label={nextCopy.dateLabel} value={nextCopy.dateShort} />
+            <Fact icon={Clock3} label={nextCopy.startsIn} value={`${daysUntilNextMainEvent(now)} ${nextCopy.days}`} />
+            <Fact icon={Route} label={nextCopy.track} value={nextCopy.trackValue} />
+            <Fact icon={MapPin} label={nextCopy.place} value={nextCopy.placeValue} />
+          </div>
+        </section>
+      )}
       {phase !== "post" && <section className="bg-background">
         <div className="container grid max-w-5xl grid-cols-2 border-b border-border md:grid-cols-4">
           {phase === "pre" ? (
@@ -627,12 +727,12 @@ export default function EventHubPage() {
       </nav>}
       <EventSubnav phase={phase} />
       {phase === "post" && (
-        <section className="py-12 md:py-20">
+        <section id="review" className="scroll-mt-28 py-12 md:py-20">
           <div className={`container max-w-5xl ${latestEventPost ? "grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-start" : ""}`}>
             <div>
               <SectionHeading
                 kicker={postCopy.overviewKicker}
-                title={postCopy.overviewTitle}
+                title={showNext ? nextCopy.reviewTitle : postCopy.overviewTitle}
               />
               <div className="space-y-4 text-base leading-relaxed text-muted-foreground md:text-lg">
                 {postCopy.overviewParagraphs.map((paragraph) => (

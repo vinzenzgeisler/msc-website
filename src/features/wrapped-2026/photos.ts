@@ -3,7 +3,9 @@ import kurve from './images/motocross-kurve.webp';
 import gruppe from './images/touristik-gruppe.webp';
 import schulung from './images/streckenposten-schulung.webp';
 import rennmotorrad from './images/dreieck-rennmotorrad.webp';
-import zuschauer from './images/dreieck-zuschauer.webp';
+import startfeld from './images/dreieck-startfeld.webp';
+import melkus from './images/dreieck-melkus.webp';
+import freude from './images/helfer-freude.webp';
 import trabant from './images/dreieck-trabant.webp';
 import startZiel from './images/dreieck-start-ziel.webp';
 import strecke from './images/helfer-strecke.webp';
@@ -31,7 +33,8 @@ export const photos = {
   /** Titelbild für Einladung und ersten Screen. */
   cover: { src: rennmotorrad, width: 1800, height: 1094 },
   event: { src: trabant, width: 1600, height: 1067, position: '54% 74%' },
-  eventCar: { src: zuschauer, width: 1536, height: 880, position: '50% 40%' },
+  eventGrid: { src: startfeld, width: 1600, height: 900, position: '50% 45%' },
+  eventCar: { src: melkus, width: 1600, height: 900, position: '60% 60%' },
   training: { src: schulung, width: 1548, height: 772, position: '50% 60%' },
   nextEvent: { src: startZiel, width: 1200, height: 1500, position: '50% 12%' },
   simulator: { src: simulator, width: 900, height: 675, position: '50% 50%' },
@@ -39,6 +42,7 @@ export const photos = {
   christmas: { src: feier, width: 570, height: 400, position: '50% 50%' },
   helperTrack: { src: strecke, width: 800, height: 1067, position: '50% 20%' },
   helperPair: { src: paar, width: 800, height: 1067, position: '50% 10%' },
+  helperJoy: { src: freude, width: 800, height: 800, position: '50% 30%' },
   helperLead: { src: abschnitt, width: 800, height: 1067, position: '50% 20%' },
 } satisfies Record<string, WrappedPhoto>;
 
